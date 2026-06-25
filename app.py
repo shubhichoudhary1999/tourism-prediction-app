@@ -1,20 +1,23 @@
 import streamlit as st
 import pandas as pd
 import joblib
-import urllib.request
 import os
+
+st.set_page_config(
+    page_title="Tourism Prediction",
+    page_icon="🌍",
+    layout="centered"
+)
 
 st.title("Tourism Product Purchase Prediction")
 
-MODEL_URL = "https://huggingface.co/ShubhamAIML07/tourism-randomforest-model/resolve/main/trained_model.pkl"
+MODEL_PATH = "trained_model.pkl"
 
-if not os.path.exists("trained_model.pkl"):
-urllib.request.urlretrieve(
-MODEL_URL,
-"trained_model.pkl"
-)
+if not os.path.isfile(MODEL_PATH):
+    st.error("Model file not found!")
+    st.stop()
 
-model = joblib.load("trained_model.pkl")
+model = joblib.load(MODEL_PATH)
 
 age = st.number_input("Age", value=30)
 
@@ -101,9 +104,7 @@ value=30000
 )
 
 if st.button("Predict"):
-
-```
-input_df = pd.DataFrame({
+    input_df = pd.DataFrame({
     "Age": [age],
     "TypeofContact": [typeofcontact],
     "CityTier": [citytier],
@@ -130,4 +131,3 @@ if prediction[0] == 1:
     st.success("Prediction: Customer Will Purchase")
 else:
     st.error("Prediction: Customer Will Not Purchase")
-```
